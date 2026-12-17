@@ -37,7 +37,7 @@ Tools that turn street photos into data for urban heat and walkability research.
 | Project | What it does | Stack |
 |---|---|---|
 | **[Urban Microclimate Analyzer](https://github.com/dr-benny/UCR_Backend)** · [frontend](https://github.com/dr-benny/ucr-front) | Extracts microclimate and walkability indicators from street-level images with AI vision. Batch jobs of up to 200 images run on a Celery worker pool with live WebSocket progress. AI engines are pluggable (Gemini, Claude), and repeated sampling with median or majority vote raises confidence. | FastAPI · Celery · Redis · Gemini |
-| **[Heat survey auto-segmentation](https://github.com/dr-benny/segment_AI)** | Takes walking-route survey photos from S3, has Gemini Vision extract features from each one (shade, width, surface, land use), then splits the route into 20–100 m segments wherever the surroundings change. Writes each segment with its reasons, ready for a heat-risk table. | FastAPI · Next.js · Gemini · AWS S3 |
+| **[Heat survey segmentation API](https://github.com/dr-benny/segment_AI)** | Upload the photos of a walking route; Gemini Vision describes each one (shade, sky view, surface, path width, landmarks), and the route is cut into segments wherever the surroundings change, ready for heat-exposure analysis. Stateless: photos are resized in memory and dropped, and Gemini answers are cached so a repeated photo costs nothing. Tested in CI. | FastAPI · Gemini · Redis · GitHub Actions |
 | **[Street View route downloader](https://github.com/dr-benny/streets_images)** | Pick a route on a map and pull Google Street View images along it. | Next.js · Flask |
 
 ### More projects
