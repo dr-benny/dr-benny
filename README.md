@@ -24,16 +24,24 @@
 
 | Project | What I did | Stack |
 |---|---|---|
-| **[Fast cervical cell detection](https://github.com/dr-benny/Platform-deploy-AI)**<br><sub>Universitas YARSI, Indonesia · 2025</sub> | Two-stage YOLOv8n + DenseNet121 pipeline. Batching cut 40 images from 60.0s to 14.9s; ONNX Runtime on 8 CPU threads got it to **7.0s (8.6× faster)**, on CPU only. Served by a Go REST API, load-tested with Locust. | PyTorch · ONNX · Go · Locust |
+| **Fast cervical cell detection**<br><sub>Universitas YARSI, Indonesia · 2025</sub><br>[research](https://github.com/dr-benny/cervical-cell-detection-research) · [Go API](https://github.com/dr-benny/Platform-deploy-AI) | Two-stage YOLOv8n + DenseNet121 pipeline that labels cells normal or abnormal. Batching cut 40 images from 60.0s to 14.9s; ONNX Runtime on 8 CPU threads got it to **7.0s (8.6× faster)**, on CPU only. Served by a Go API with a pool of ONNX sessions shared by goroutines: **2.5× the throughput** of a single session under a Locust load test, with zero failures. | PyTorch · Keras · ONNX · Go · Locust |
 | **[Noise map platform](https://github.com/dr-benny/NoiseMap_tonkit)** · [workshop](https://github.com/dr-benny/NoiseMap_WorkShop)<br><sub>Sakura Science, Osaka Metropolitan University · 2025</sub> | Ingests per-minute IoT sensor readings and Noise-Planet data, computes LAeq and maps it on OpenStreetMap. Multi-year queries served from PostGIS materialized views. 3D/VR view for listener feedback. Presented at PRAGMA 41. | TypeScript · PostgreSQL/PostGIS · AWS ECS · GitHub Actions |
 | **[Structural engineering data platform](https://github.com/dr-benny/PPP_Backend)**<br><sub>PPP, with Chulalongkorn University · 2025–now</sub> | Backend with a data model built on the OC4IDS open data standard, API tests, deployed on EC2 behind CloudFront and monitored with CloudWatch. | FastAPI · PostgreSQL · Docker · AWS |
 | **[ECTI Association website](https://ecti-thailand.org)** | Bilingual site where staff publish news and events themselves. Strapi webhooks trigger on-demand revalidation so only changed pages rebuild. Lighthouse **98 mobile / 100 desktop**. | Next.js · Strapi · Cloudflare Workers |
-| **Self-hosted LLM assistant**<br><sub>Personal · ongoing</sub> | Qwen3.6-35B-A3B on an NVIDIA Jetson AGX Orin with vLLM, wired up through LangChain. RAG with AWS Bedrock and MCP tools that manage a Nextcloud server. | vLLM · LangChain · MCP · AWS Bedrock |
+| **[Self-hosted LLM assistant](https://github.com/dr-benny/homework-ai)**<br><sub>Personal · ongoing</sub> | Qwen3.6-35B-A3B self-hosted with vLLM on an NVIDIA Jetson AGX Orin. A LangChain agent with 14 tools manages my Nextcloud through chat in Open WebUI: tasks, files, notes and morning reminders in Talk. | vLLM · LangChain · FastAPI · Nextcloud |
+
+### Urban AI at TONKIT Lab
+
+Tools that turn street photos into data for urban heat and walkability research.
+
+| Project | What it does | Stack |
+|---|---|---|
+| **[Urban Microclimate Analyzer](https://github.com/dr-benny/UCR_Backend)** · [frontend](https://github.com/dr-benny/ucr-front) | Extracts microclimate and walkability indicators from street-level images with AI vision. Batch jobs of up to 200 images run on a Celery worker pool with live WebSocket progress. AI engines are pluggable (Gemini, Claude), and repeated sampling with median or majority vote raises confidence. | FastAPI · Celery · Redis · Gemini |
+| **[Heat survey auto-segmentation](https://github.com/dr-benny/segment_AI)** | Takes walking-route survey photos from S3, has Gemini Vision extract features from each one (shade, width, surface, land use), then splits the route into 20–100 m segments wherever the surroundings change. Writes each segment with its reasons, ready for a heat-risk table. | FastAPI · Next.js · Gemini · AWS S3 |
+| **[Street View route downloader](https://github.com/dr-benny/streets_images)** | Pick a route on a map and pull Google Street View images along it. | Next.js · Flask |
 
 ### More projects
 
-- **[Urban Microclimate Analyzer](https://github.com/dr-benny/UCR_Backend)**: FastAPI + Celery + Redis service that scores street-level images for microclimate and walkability with AI vision models ([frontend](https://github.com/dr-benny/ucr-front))
-- **[Street View route downloader](https://github.com/dr-benny/streets_images)**: pick a route on a map and pull Google Street View images along it (Next.js + Flask microservices)
 - **[Smart canteen recommender](https://github.com/dr-benny/cs242-backend)**: FastAPI + PostgreSQL backend that uses Gemini to suggest where to eat based on crowd, distance and trends
 
 ### Achievements
